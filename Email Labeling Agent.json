@@ -1,0 +1,356 @@
+{
+  "name": "Email Labeling Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -256,
+        -208
+      ],
+      "id": "0db23f50-f03b-4118-8a4d-886dd6821bf2",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "i9kYXYfKyhwcRDaH",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.snippet }}{{ $json.Subject }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Sponsor",
+              "description": "Communications from potential or current brand partners, affiliate programs, or sponsored content opportunities. Essential for content creators and marketers."
+            },
+            {
+              "category": "Business",
+              "description": "Mails related to professional work, clients, partnerships, and official correspondence. Use this for items requiring a formal work-related response or record."
+            },
+            {
+              "category": "Security",
+              "description": "Alerts, password reset notifications, account confirmations, and two-factor authentication codes. Use for messages critical to your digital safety.\n"
+            },
+            {
+              "category": "Other",
+              "description": "A flexible label for miscellaneous or low-priority emails that don't fit into major categories. Use this for general sign-ups and non-urgent communication.\n"
+            },
+            {
+              "category": "Educational",
+              "description": "Correspondence regarding classes, courses, academic research, and learning materials. Ideal for students, lifelong learners, and educators."
+            },
+            {
+              "category": "Personal",
+              "description": "Correspondence with family, friends, and private communications not related to work or study. Keeps important social messages easily accessible."
+            },
+            {
+              "category": "Action-Required",
+              "description": "Urgent items that need a reply, task, or decision today."
+            }
+          ]
+        },
+        "options": {
+          "fallback": "discard",
+          "systemPromptTemplate": "Please classify the text provided by the user into one of the following categories: {categories}, and use the provided formatting instructions below. Don't explain, and only output the json."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        -48,
+        -208
+      ],
+      "id": "a4169954-b1d1-4899-904f-2e1431c4cfa5",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        160
+      ],
+      "id": "9b4080f7-33d8-4134-b976-4cbb3139e4c5",
+      "name": "Mistral Cloud Chat Model",
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "8TzrW4Itt3y03VIP",
+          "name": "Mistral Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_376981782679701581"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        288,
+        -480
+      ],
+      "id": "c1792c01-06ac-48f4-9fb5-1741bddaf3e9",
+      "name": "Sponsor Label",
+      "webhookId": "a3b14afc-ab26-4080-b622-0bd06fbb698b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "i9kYXYfKyhwcRDaH",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_2855483225680813297"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        672,
+        -480
+      ],
+      "id": "6004058f-8c48-48c9-a8b2-4a22bfaca381",
+      "name": "Business Label",
+      "webhookId": "a3b14afc-ab26-4080-b622-0bd06fbb698b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "i9kYXYfKyhwcRDaH",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_8849284919079676155"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1024,
+        -368
+      ],
+      "id": "69c8caaf-b221-4045-ae9e-bfafb3550aec",
+      "name": "Security Label",
+      "webhookId": "a3b14afc-ab26-4080-b622-0bd06fbb698b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "i9kYXYfKyhwcRDaH",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_1046695832619966601"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        832,
+        -128
+      ],
+      "id": "b89bee15-11df-4ed9-adf6-04050f4fafd6",
+      "name": "Other Label",
+      "webhookId": "a3b14afc-ab26-4080-b622-0bd06fbb698b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "i9kYXYfKyhwcRDaH",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_6663561977515595908"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1024,
+        80
+      ],
+      "id": "272e36f6-06de-45b4-9b98-174a2a387dc6",
+      "name": "Educational Label",
+      "webhookId": "a3b14afc-ab26-4080-b622-0bd06fbb698b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "i9kYXYfKyhwcRDaH",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_7472115902903700912"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        656,
+        208
+      ],
+      "id": "fb8a9889-9de2-4f20-8566-d3a62fd4e34e",
+      "name": "Personal Label",
+      "webhookId": "a3b14afc-ab26-4080-b622-0bd06fbb698b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "i9kYXYfKyhwcRDaH",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_7522112568127380064"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        288,
+        208
+      ],
+      "id": "0cf0e708-6d60-46a9-a15a-48d3afebe7c9",
+      "name": "Action Required Label",
+      "webhookId": "a3b14afc-ab26-4080-b622-0bd06fbb698b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "i9kYXYfKyhwcRDaH",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier": {
+      "main": [
+        [
+          {
+            "node": "Sponsor Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Business Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Security Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Other Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Educational Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Personal Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Action Required Label",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ef7b1c2c-1dc5-4d50-8709-5a7c030135a7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "82d9a87b9b44e043ee2aa0dfce9b6f13e560630a612e8a85465fc37dd1c366f7"
+  },
+  "id": "RHzQKaM19DRNxXqp",
+  "tags": []
+}
